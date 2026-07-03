@@ -1,5 +1,4 @@
-*.csv
-nsf_results.html
+nsf_reusites.csv
 
 .env
 
