@@ -4,23 +4,6 @@ open System.IO
 open FSharp.Data
 open ireu
 
-// ============================================================
-//  CSV input
-// ============================================================
-
-/// Load REU entries from a CSV with Title / Site Website columns.
-let readCSV (filename: string) : REU list =
-    CsvFile
-        .Load(__SOURCE_DIRECTORY__ + "/" + filename, hasHeaders = true)
-        .Rows
-    |> Seq.map (fun row -> REU.create (row.GetColumn "Title") (row.GetColumn "Site Website"))
-    |> Seq.filter (fun r -> r.website.Trim() <> "")
-    |> Seq.toList
-
-// ============================================================
-//  CSV output
-// ============================================================
-
 let private eligibilityStr =
     function
     | Yes     -> "Yes"
@@ -39,6 +22,28 @@ let private csvEscape (s: string) =
         "\"" + t.Replace("\"", "\"\"") + "\""
     else
         t
+
+let readCSV (filename: string) : REU list =
+    let file = CsvFile.Load(__SOURCE_DIRECTORY__ + "/" + filename, hasHeaders = true)
+    let headers = file.Headers |> Option.defaultValue [||] |> Set.ofArray
+
+    let get (row: CsvRow) (col: string) =
+        if headers.Contains col then
+            match row.GetColumn col with
+            | null -> ""
+            | v -> v.Trim()
+        else ""
+
+    file.Rows
+    |> Seq.map (fun row ->
+        { REU.create (get row "Title") (get row "Site Website") with
+            institution   = get row "Institution"
+            siteLocation  = get row "Site Location (State/Territory/International)"
+            researchAreas = get row "Research Areas"
+            keywords      = get row "Research Topics/Keywords"
+            awardNumber   = get row "NSF Award Number" })
+    |> Seq.filter (fun r -> r.website.Trim() <> "")
+    |> Seq.toList
 
 let writeCSV (results: REU list) (filename: string) =
     let csvPath = __SOURCE_DIRECTORY__ + "/" + filename

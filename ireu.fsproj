@@ -9,17 +9,19 @@
   </PropertyGroup>
 
   <ItemGroup>
+
     <Compile Include="Types.fs" />
     <Compile Include="Classifier.fs" />
     <Compile Include="LLMClassifier.fs" />
     <Compile Include="Scraper.fs" />
     <Compile Include="Csv.fs" />
+    <Compile Include="HtmlReport.fs" />
     <Compile Include="Program.fs" />
-  </ItemGroup>
 
-  <ItemGroup>
     <PackageReference Include="DotNetEnv" Version="3.2.0" />
     <PackageReference Include="FSharp.Data" Version="8.1.14" />
+    <PackageReference Include="Scriban" Version="7.2.5" />
+
   </ItemGroup>
 
 </Project>

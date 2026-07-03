@@ -1,5 +1,8 @@
-obj/
-bin/
-.idea/
 *.csv
+nsf_results.html
+
 .env
+
+bin/
+obj/
+.idea/

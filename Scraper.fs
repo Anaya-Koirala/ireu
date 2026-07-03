@@ -7,13 +7,13 @@ open FSharp.Data
 open ireu
 open ireu.Classifier
 
-let private max_conn_per_server = 2
-let private pooled_conn_lifetime_min = 1.0
-let private timeout_sec = 15.0
-let private sublink_count = 5
-let private semaphore_max_count = 20
-let private semaphore_initial_count = 10
-let private dev_email =
+let private MAX_CONN_PER_SERVER = 2
+let private POOLED_CONN_LIFETIME_MIN = 1.0
+let private TIMEOUT_SEC = 15.0
+let private SUBLINK_COUNT = 10
+let private SEMAPHORE_MAX_COUNT = 20
+let private SEMAPHORE_INITIAL_COUNT = 10
+let private DEV_EMAIL =
     Environment.GetEnvironmentVariable "DEV_EMAIL"
     |> Option.ofObj
     |> Option.defaultValue "unknown"
@@ -28,7 +28,7 @@ let subpageKeywords =
         "apply"
         "require"
         "who can"
-        "who should apply?"
+        "who should"
         "qualif"
         "overview"
         "admission"
@@ -40,12 +40,12 @@ let subpageKeywords =
 
 let httpClient =
     let handler = new SocketsHttpHandler()
-    handler.MaxConnectionsPerServer <- max_conn_per_server
-    handler.PooledConnectionLifetime <- TimeSpan.FromMinutes pooled_conn_lifetime_min
+    handler.MaxConnectionsPerServer <- MAX_CONN_PER_SERVER
+    handler.PooledConnectionLifetime <- TimeSpan.FromMinutes POOLED_CONN_LIFETIME_MIN
 
     let c = new HttpClient(handler)
-    c.DefaultRequestHeaders.Add("User-Agent", $"iREU-Scraper/1.0 (Find REUs eligible for international students; %s{dev_email})")
-    c.Timeout <- TimeSpan.FromSeconds timeout_sec
+    c.DefaultRequestHeaders.Add("User-Agent", $"iREU-Scraper/1.0 (Find REUs eligible for international students; %s{DEV_EMAIL})")
+    c.Timeout <- TimeSpan.FromSeconds TIMEOUT_SEC
     c
 
 let fetchHtml (url: string) : Async<string option> =
@@ -137,7 +137,7 @@ let parseHtml (baseUrl: string) (html: string) : string * string list =
             else
                 0
         )
-        |> Seq.truncate sublink_count
+        |> Seq.truncate SUBLINK_COUNT
         |> Seq.toList
 
     text, links
@@ -147,9 +147,6 @@ let parseHtml (baseUrl: string) (html: string) : string * string list =
 //    3. Otherwise fetch keyword-matched subpages one at a time, keeping
 //       each page's text, and stop as soon as the probe is confident.
 //    4. Store all collected text in `pageText`
-//
-//  Early exit means most entries need only 1-2 HTTP requests, and we
-//  never hold more than one DOM tree per REU in memory at a time.
 let scrape (reu: REU) : Async<REU * int> =
     async {
         match! fetchHtml reu.website with
@@ -157,9 +154,7 @@ let scrape (reu: REU) : Async<REU * int> =
             return { reu with error = Some(sprintf "Failed to fetch %s" reu.website) }, 0
         | Some html ->
             let mainText, rawSubpageUrls = parseHtml reu.website html
-
-            // Drop links that point back to the main page itself — fetching it
-            // again wastes a request and never changes the verdict.
+            // Drop links that point back to the main page itself
             let baseNorm = (Uri reu.website).AbsoluteUri.TrimEnd '/'
             let subpageUrls =
                 rawSubpageUrls
@@ -181,7 +176,7 @@ let scrape (reu: REU) : Async<REU * int> =
                             let subText, _ = parseHtml url subHtml
                             let acc' = subText :: acc
                             if isConfident subText
-                            then return acc', (fetched + 1)
+                            then return acc', fetched + 1
                             else return! walk rest acc' (fetched + 1)
                 }
 
@@ -189,16 +184,13 @@ let scrape (reu: REU) : Async<REU * int> =
                 return { reu with pageText = Some mainText }, 0
             else
                 let! collected, fetched = walk subpageUrls [ mainText ] 0
-                // Surface found-vs-visited so a silent parse failure (0 found)
-                // is distinguishable from subpages that simply weren't decisive.
-                printfn "    %s: %d subpage link(s) found, %d visited"
-                    reu.title subpageUrls.Length fetched
+                printfn "%s: %d subpage link(s) found, %d visited" reu.title subpageUrls.Length fetched
                 let combined = collected |> List.rev |> String.concat "\n\n"
                 return { reu with pageText = Some combined }, fetched
     }
 
 let scrapeAll (entries: REU list) : REU list =
-    let semaphore = new Threading.SemaphoreSlim(semaphore_initial_count, semaphore_max_count)
+    let semaphore = new Threading.SemaphoreSlim( SEMAPHORE_INITIAL_COUNT ,  SEMAPHORE_MAX_COUNT )
 
     let throttled reu =
         async {
@@ -211,7 +203,7 @@ let scrapeAll (entries: REU list) : REU list =
                 semaphore.Release() |> ignore
         }
 
-    printfn "Scraping %d REU sites (concurrency=%d, max subpages=%d, early exit)...\n" entries.Length semaphore_max_count sublink_count
+    printfn "Scraping %d REU sites (concurrency=%d, max subpages=%d, early exit)...\n" entries.Length  SEMAPHORE_MAX_COUNT SUBLINK_COUNT
 
     entries
     |> List.map throttled
