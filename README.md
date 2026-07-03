@@ -15,7 +15,7 @@ For a total of 488 REUs,
 | `No`                         | 356   |
 | `Unclear`                    | 114   |
 
-**Warning:** The `Unclear` here includes both Page Not Found Errors and *importantly* the LLM Rate Limit Error.
+**Warning:** The `Unclear` here includes Page Not Found Errors as well.
 
 ## Notes and TODOs
 
