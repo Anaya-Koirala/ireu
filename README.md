@@ -7,8 +7,7 @@
 - Why F# ? because I hate myself
 
 ## Sample Results
-
-For a random sample of 190 REUs,
+For a total of 488 REUs,
 
 | Classification               | Count |
 |------------------------------|-------|
