@@ -1,5 +1,7 @@
 # ireu - Find (US Based) REUs for International Students
 
+## [ireu.koirala.xyz](https://ireu.koirala.xyz)
+
 - This program scrapes from a list of NSF-Funded REUs to determine eligibility for International Students.
 - Currently, the result is stored in a `.csv` file.
 - The data is gathered from the `nsf_reusites.csv` from the official [NSF website](https://www.nsf.gov/funding/initiatives/reu/search).
