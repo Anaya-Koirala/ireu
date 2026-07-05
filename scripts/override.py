@@ -10,9 +10,10 @@ import sys
 from datetime import datetime
 
 DIR = os.path.dirname(os.path.abspath(__file__))
-CSV_PATH = os.path.join(DIR, "nsf_results.csv")
-HTML_PATH = os.path.join(DIR, "nsf_results.html")
-LOG_PATH = os.path.join(DIR, "manual_changelog.csv")
+ROOT = os.path.dirname(DIR)
+CSV_PATH = os.path.join(ROOT, "data", "nsf_results.csv")
+HTML_PATH = os.path.join(ROOT, "web", "nsf_results.html")
+LOG_PATH = os.path.join(ROOT, "data", "manual_changelog.csv")
 
 VALID = {"Yes", "No", "Unclear"}
 
