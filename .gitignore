@@ -1,7 +1,8 @@
-nsf_reusites.csv
+data/nsf_reusites.csv
 
 .env
 
 bin/
 obj/
 .idea/
+.ruff_cache/
