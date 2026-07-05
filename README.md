@@ -26,19 +26,16 @@ For a total of 491 REUs,
 
 - I am having to manually download the `nsf_reusites.csv` file from NSF's website which is slow and tedious. My guess is the eligibility status is not changing soon, so running the scrape once a semester seems like a good idea.
 
-- In case of misclassification, the `scripts/override.py` script can be used to manually override entries. The overriden entry is also saved in the `data/manual_changelog.csv` file for future reproduction and it automatically adjusts the HTML and CSV results. 
-
-
-To use the override script,
-
-``
-python override.py <site-website> <Yes|No|Unclear>
-``
-
-Optionally, if you want to apply the changes from the `data/manual_changelog.csv` to your existing `data/nsf_results.csv` you can,
-
-``
-python override.py --bulk
+- In case of misclassification, the `scripts/override.py` script can be used to manually override entries. The overriden entry is also saved in the `data/manual_changelog.csv` file for future reproduction and it automatically adjusts the HTML and CSV results. To use the override script,
+  
+  ``
+  python override.py <site-website> <Yes|No|Unclear>
+  ``
+  
+  Optionally, if you want to apply the changes from the `data/manual_changelog.csv` to your existing `data/nsf_results.csv` you can,
+  
+  ``
+  python override.py --bulk
 ``
 
 ## How it works
