@@ -102,7 +102,7 @@ Biological Materials and Processes (BioMaP),https://www.cbe.iastate.edu/research
 Math & Stat REU at James Madison University,https://www.jmu.edu/mathstat/reu/index.shtml,No,us citizens or permanent residents,regex
 REU Site: Imaging and Molecular Approaches to Biological Problems,https://bio.jhu.edu/undergraduate/undergraduate-research/jhu-bioreu/,No,[LLM] The JHU BioREU program is open to U.S. citizens and permanent residents.,llm
 REU Site: Program in Nanotechnology for Biology and Bioengineering,https://inbt.jhu.edu/nanobio-reu/,No,students must be a u.s. citizen,regex
-REU Site: Artificial Intelligence for Biomolecular Structure Prediction and Design,https://www.nsf.gov/funding/initiatives/reu/search?query=Johns%20Hopkins%20University&sort=search_api_relevance_DESC,Unclear,,
+REU Site: Artificial Intelligence for Biomolecular Structure Prediction and Design,https://www.nsf.gov/funding/initiatives/reu/search?query=Johns%20Hopkins%20University&sort=search_api_relevance_DESC,Yes,,manual
 Computational Sensing & Medical Robotics REU,http://lcsr.jhu.edu/reu/,No,must be u.s. citizen or a u.s. permanent resident,regex
 REU Site: Research Experiences for Undergraduates in Chemistry at Kansas State University,http://www.k-state.edu/chem/undergrad/research/experiences/index.html,No,u.s. citizens or permanent residents,regex
 "REU Site: Physics at Kansas State University - Insteractions of Matter, Light and Learning",https://www.phys.ksu.edu/reu,No,[LLM] US citizens and permanent residents are encouraged to apply.,llm
@@ -279,7 +279,7 @@ REU site at the Morton Arboretum: Integrated tree science in the Anthropocene,ht
 "REU Site: Experimental and Computational Spectroscopy: Fundamental Probes of Molecules, Molecular Interactions, and Materials",https://spectroscopy-reu.osu.edu/,No,u.s. citizen or permanent resident,regex
 Resilient and Sustainable Infrastructure Systems for Smart Cities,https://ceg.osu.edu/resilient-and-sustainable-infrastructure-systems-smart-cities-reu,No,[LLM] U.S. citizenship or permanent residency.,llm
 Penn State Chemistry REU: Catalysis and Motion,https://www.nsf.gov/awardsearch/show-award?AWD_ID=2548201,Error,Failed to fetch https://www.nsf.gov/awardsearch/show-award?AWD_ID=2548201,
-REU Site: Scripps’ Structure and Function Summer Institute (SFSI),https://scripps.edu/surf,Unclear,,
+REU Site: Scripps’ Structure and Function Summer Institute (SFSI),https://scripps.edu/surf,No,,manual
 REU Site: Summer Undergraduate Research Experience in Integrative Biology and Ecology,https://bsc.ua.edu/undergraduate/reu-program/,No,united states citizens or permanent residents,regex
 REU Site: Interdisciplinary Research to Prepare Students for the Next Era of Domestic Semiconductor Device Fabrication,https://etap.nsf.gov/award/7263/opportunity/9738,No,,llm
 REU Site:  The Stressed Life of Cells,https://mb-reu.ku.edu/,No,united states citizens or permanent residents,regex
@@ -321,7 +321,7 @@ REU Site: An Undergraduate Research Summer Program on Sustainable Materials,http
 "REU Site: Advanced Technologies for HYpersonic, Propulsive, Energetic and Reusable Platforms (HYPER)",http://cater.cecs.ucf.edu/hyper,No,"[LLM] be either a U.S. citizen, permanent resident, or fully supported by external funding",llm
 REU Site: Research Experience for Undergraduates in Computer Vision,https://www.crcv.ucf.edu/nsf-projects/reu/,No,"[LLM] The program is open to all sophomore, junior, and senior undergraduates in computer science, computer engineering and related fields, who are U.S. citizens or U.S. permanent residents",llm
 Unleashing the Light: Building the Future of Laser Technologies,https://creol.ucf.edu/reu/,No,[LLM] Must be a Citizen of the United States to participate in this REU program.,llm
-Research Experiences in Pediatric Prosthetics,https://limbitless-solutions.org/reu,Unclear,,
+Research Experiences in Pediatric Prosthetics,https://limbitless-solutions.org/reu,No,,manual
 REU Site: Engineering and Nanoscience of Materials and Device Applications in Biotechnology and Medicine,https://nsfreunano.research.ucf.edu/,No,applicants must be u.s. citizens,regex
 "REU Site: Pollinators, Climate Change, and the Aegean Archipelago",https://www.uco.edu/cms/reu/,Error,Failed to fetch https://www.uco.edu/cms/reu/,
 "REU Site: Pollinators, Climate Change, and the Aegean Archipelago",https://www.uco.edu/cms/reu/,Error,Failed to fetch https://www.uco.edu/cms/reu/,
@@ -480,7 +480,7 @@ REU Site: Novel Genome-Scale Technologies and Big Data Science,https://www.gs.wa
 The Center for the Integration of Modern Optoelectronic Materials on Demand (IMOD) REU site,https://imod-stc.org/reu,No,applicants must be a u.s. citizens,regex
 "Research Experiences in Integrative Climate and Environmental Sciences for undergraduate students at the Cooperative Institute for Climate, Ocean, and Ecosystem studies (CICOES), University of Washington (UW)",https://cicoes.uw.edu/education/internships/,No,"a u.s. citizen, u.s. national, or permanent resident",regex
 UW Molecular Engineering Materials Center  (MEM-C),https://mem-c.washington.edu/undergraduates/reu/,No,applicants must be u.s. citizens,regex
-REU SITE: The Chemistry of Materials for Renewable Energy,https://chem.wisc.edu/research-experience-for-undergraduates-reu/,Unclear,,
+REU SITE: The Chemistry of Materials for Renewable Energy,https://chem.wisc.edu/research-experience-for-undergraduates-reu/,No,,manual
 REU Site: Cellular and Molecular Biology of Stress (CMBS): Exploring the Complexities of Adaptation and Resilience,https://wiscience.wisc.edu/research/srp/,No,[LLM] U.S. citizenship or permanent resident status,llm
 REU Site: Research Experience for Undergraduates (REU) in Digital Twins of Road Infrastructure,https://etap.nsf.gov/award/8292/opportunity/11387,No,,llm
 Applied Knowledge in Water Quality,https://www.uwstout.edu/academics/colleges-schools/college-arts-communication-humanities-and-social-sciences/social-science-department/social-science-research-center/lakes-undergraduate-research-experience,No,,llm
