@@ -6,11 +6,43 @@ type Eligibility =
     | Unclear
     | Error
 
+module Eligibility =
+
+    let toString =
+        function
+        | Yes     -> "Yes"
+        | No      -> "No"
+        | Unclear -> "Unclear"
+        | Error   -> "Error"
+
+    let ofString (s: string) =
+        match s.Trim().ToLowerInvariant() with
+        | "yes"   -> Yes
+        | "no"    -> No
+        | "error" -> Error
+        | _       -> Unclear
+
 type Source =
     | FromRegex
     | FromLLM
     | FromManual
     | Unclassified
+
+module Source =
+
+    let toString =
+        function
+        | FromRegex    -> "regex"
+        | FromLLM      -> "llm"
+        | FromManual   -> "manual"
+        | Unclassified -> ""
+
+    let ofString (s: string) =
+        match s.Trim().ToLowerInvariant() with
+        | "regex"  -> FromRegex
+        | "llm"    -> FromLLM
+        | "manual" -> FromManual
+        | _        -> Unclassified
 
 type LLMResult =
     | Verdict of Eligibility * string option
