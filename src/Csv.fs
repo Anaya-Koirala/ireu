@@ -4,20 +4,6 @@ open System.IO
 open FSharp.Data
 open ireu
 
-let private eligibilityStr =
-    function
-    | Yes     -> "Yes"
-    | No      -> "No"
-    | Unclear -> "Unclear"
-    | Error   -> "Error"
-
-let private sourceStr =
-    function
-    | FromRegex    -> "regex"
-    | FromLLM      -> "llm"
-    | FromManual   -> "manual"
-    | Unclassified -> ""
-
 let private csvEscape (s: string) =
     let t = s.Trim()
     if t.Contains "," || t.Contains "\"" || t.Contains "\n" then
@@ -25,8 +11,8 @@ let private csvEscape (s: string) =
     else
         t
 
-let readCSV (csvPath: string) : REU list =
-    let file = CsvFile.Load(csvPath, hasHeaders = true)
+let private loadCsv (path: string) =
+    let file = CsvFile.Load(path, hasHeaders = true)
     let headers = file.Headers |> Option.defaultValue [||] |> Set.ofArray
 
     let get (row: CsvRow) (col: string) =
@@ -36,15 +22,51 @@ let readCSV (csvPath: string) : REU list =
             | v -> v.Trim()
         else ""
 
-    file.Rows
+    file.Rows, get
+
+let private normUrl (u: string) =
+    let s = u.Trim().ToLowerInvariant()
+    let s =
+        if   s.StartsWith "https://" then s.Substring 8
+        elif s.StartsWith "http://"  then s.Substring 7
+        else s
+    let s = if s.StartsWith "www." then s.Substring 4 else s
+    s.TrimEnd '/'
+
+let private ofSourceRow get row =
+    { REU.create (get row "Title") (get row "Site Website") with
+        institution   = get row "Institution"
+        siteLocation  = get row "Site Location (State/Territory/International)"
+        researchAreas = get row "Research Areas"
+        keywords      = get row "Research Topics/Keywords"
+        awardNumber   = get row "NSF Award Number" }
+
+let readCSV (csvPath: string) : REU list =
+    let rows, get = loadCsv csvPath
+    rows
+    |> Seq.map (ofSourceRow get)
+    |> Seq.filter (fun r -> r.website <> "")
+    |> Seq.toList
+
+let readResults (resultsPath: string) (sourcePath: string) : REU list =
+    let meta =
+        readCSV sourcePath
+        |> List.map (fun r -> normUrl r.website, r)
+        |> Map.ofList
+
+    let rows, get = loadCsv resultsPath
+    rows
     |> Seq.map (fun row ->
-        { REU.create (get row "Title") (get row "Site Website") with
-            institution   = get row "Institution"
-            siteLocation  = get row "Site Location (State/Territory/International)"
-            researchAreas = get row "Research Areas"
-            keywords      = get row "Research Topics/Keywords"
-            awardNumber   = get row "NSF Award Number" })
-    |> Seq.filter (fun r -> r.website.Trim() <> "")
+        let website = get row "Site Website"
+        let base' =
+            meta
+            |> Map.tryFind (normUrl website)
+            |> Option.defaultValue (REU.create (get row "Title") website)
+        { base' with
+            eligibility = Eligibility.ofString (get row "International Eligible")
+            evidence    = match get row "Evidence" with "" -> None | e -> Some e
+            source      = Source.ofString (get row "Source") })
+    |> Seq.filter (fun r -> r.website <> "")
     |> Seq.toList
 
 let writeCSV (results: REU list) (csvPath: string) =
@@ -55,9 +77,9 @@ let writeCSV (results: REU list) (csvPath: string) =
         |> List.map (fun r ->
             [ r.title
               r.website
-              eligibilityStr r.eligibility
+              Eligibility.toString r.eligibility
               r.evidence |> Option.defaultValue ""
-              sourceStr r.source ]
+              Source.toString r.source ]
             |> List.map csvEscape
             |> String.concat ",")
 
