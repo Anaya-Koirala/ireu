@@ -29,9 +29,9 @@ let normalizeText (s: string) =
 
     sb.ToString().Trim()
 
-let rxOpts = RegexOptions.Singleline ||| RegexOptions.Compiled
+let private rxOpts = RegexOptions.Singleline ||| RegexOptions.Compiled
 
-let noPatterns =
+let private noPatterns =
     [
       // US citizens only.
       @"(?:only|open\s+only\s+to|restricted\s+to)\s+(?:u\.?\s*s\.?|us|united\s+states)[^\n]{0,40}?(?:citizens?|nationals?)"
@@ -89,7 +89,7 @@ let noPatterns =
       ]
     |> List.map (fun p -> Regex(p, rxOpts))
 
-let yesPatterns =
+let private yesPatterns =
     [
       // International students eligible.
       @"international\s+students?\W+(?:are\W+)?(?:eligible|welcome|encouraged)"
@@ -168,19 +168,16 @@ let classifyText (text: string) : Eligibility * string option =
     let yes = yesPatterns |> List.tryFind (fun r -> r.IsMatch t)
 
     match no, yes with
-    | Some r, _    -> No,      Some(r.Match(t).Value)
-    | None, Some r -> Yes,     Some(r.Match(t).Value)
+    | Some r, _    -> No, Some(r.Match(t).Value)
+    | None, Some r -> No, Some(r.Match(t).Value)
     | None, None   -> Unclear, None
 
 let classify (reu: REU) : REU =
     if reu.eligibility = Error then reu
     else
-        match reu.pageText with
-        | None -> reu
-        | Some text ->
-            match classifyText text with
-            | Unclear, _      -> { reu with eligibility = Unclear; source = Unclassified }
-            | elig, evidence  -> { reu with eligibility = elig; evidence = evidence; source = FromRegex }
+        match reu.pageText |> Option.map classifyText with
+        | None | Some (Unclear, _) -> reu
+        | Some (elig, evidence)    -> { reu with eligibility = elig; evidence = evidence; source = FromRegex }
 
 let classifyAll (reus: REU list) : REU list =
     reus |> List.map classify
