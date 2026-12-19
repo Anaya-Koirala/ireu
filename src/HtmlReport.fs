@@ -1,5 +1,6 @@
 module ireu.HtmlReport
 
+open System
 open System.IO
 open System.Collections.Generic
 open Scriban
@@ -39,6 +40,7 @@ let writeHTML (templatePath: string) (outPath: string) (results: REU list) =
     let model = ScriptObject()
     model.Add("items", items)
     model.Add("total", results.Length)
+    model.Add("scraped_date", DateTime.Now.ToString("MMMM d, yyyy"))
 
     let ctx = TemplateContext()
     ctx.PushGlobal model
@@ -52,6 +54,8 @@ let writeHTML (templatePath: string) (outPath: string) (results: REU list) =
     File.WriteAllText(outPath, tmpl.Render ctx)
     printfn "HTML report written to %s" outPath
 
+/// Rebuild the REU list from the results CSV (verdicts) and the source CSV
+/// (nsf_reusites.csv metadata: location, research areas, ...) and render it.
 let writeHTMLFromCSV (templatePath: string) (outPath: string) (resultsPath: string) (sourcePath: string) =
     Csv.readResults resultsPath sourcePath
     |> writeHTML templatePath outPath

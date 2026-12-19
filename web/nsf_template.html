@@ -1,20 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta property="og:title" content="ireu - REUs For International Students">
-  <meta property="og:description" content="Find REU programs that accept international students.">
-  <meta property="og:url" content="https://ireu.koirala.xyz/">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="REUs for International Students">
-  <meta name="twitter:description" content="Search NSF REU programs that accept international students.">
-  <meta name="twitter:image" content="https://ireu.koirala.xyz/og.png">
-  <meta name="description" content="Search hundreds of NSF Research Experiences for Undergraduates (REU) programs that accept international students. Filter by institution, location, research area, and eligibility.">
-  <link rel="canonical" href="https://ireu.koirala.xyz/">
-  <meta name="robots" content="index, follow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Find and Search REUs for International Students (2026) | NSF REU Programs That Accept F-1 & J-1 Students</title>
+
+  <title>REUs for International Students — F-1/J-1 Eligible NSF Programs | ireu</title>
+  <meta name="description" content="A searchable list of NSF REU (Research Experiences for Undergraduates) programs open to international students on F-1 or J-1 visas at US institutions. Filter by eligibility, location, and research area.">
+  <meta name="keywords" content="REU international students, REU F1 visa, REU J1 visa, research experience undergraduates non-citizen, NSF REU international, summer research international students">
+  <link rel="canonical" href="https://ireu.koirala.xyz/">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Anaya Koirala">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ireu">
+  <meta property="og:title" content="REUs for International Students — F-1/J-1 Eligible NSF Programs">
+  <meta property="og:description" content="A searchable list of NSF REU programs open to international students on F-1 or J-1 visas at US institutions.">
+  <meta property="og:url" content="https://ireu.koirala.xyz/">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="REUs for International Students — F-1/J-1 Eligible NSF Programs">
+  <meta name="twitter:description" content="A searchable list of NSF REU programs open to international students on F-1 or J-1 visas at US institutions.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "REUs for International Students",
+    "description": "A searchable list of NSF REU (Research Experiences for Undergraduates) programs and whether they are open to international students on F-1 or J-1 visas at US institutions.",
+    "url": "https://ireu.koirala.xyz/",
+    "keywords": ["REU", "international students", "F-1 visa", "J-1 visa", "NSF", "undergraduate research"],
+    "creator": { "@type": "Person", "name": "Anaya Koirala", "url": "https://koirala.xyz" },
+    "isAccessibleForFree": true,
+    "distribution": {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://ireu.koirala.xyz/nsf_results.csv"
+    }
+  }
+  </script>
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
     .sub { font-size: 0.85rem; opacity: 0.7; margin-top: 0.25rem; }
@@ -32,20 +56,31 @@
   </style>
 </head>
 <body>
-<div class="container py-4">
+<div class="container-fluid py-4">
   <div class="d-flex justify-content-between align-items-start mb-4 gap-1 flex-wrap">
     <div>
-      <u><h1 class="m-0 mb-2">IREU - NSF REU Programs for International Students</h1></u>
-      ireu is a free searchable database of NSF Research Experiences for Undergraduates (REU) programs that accept international students. While most NSF-funded REUs are limited to U.S. citizens and permanent residents, some universities provide alternative funding for F-1 and J-1 students. <br> ireu works by scraping and classifying from a huge list of REUs from the NSF's official website.
-      <ul class="info-list"><br>
-        <li>Due to technical limitations, there are still misclassifications. While we aim to slowly reduce this, please <a href="mailto:anaya@koirala.xyz">report any errors you find</a>.</li>
+      <u><h1 class="m-0 mb-2">ireu - REUs For International Students</h1></u>
+      <p class="mt-2 mb-2" style="max-width: 65ch;">
+        <strong>ireu</strong> helps international students on F-1 or J-1 visas find
+        <abbr title="Research Experiences for Undergraduates">REU</abbr> programs they can actually apply to.
+        The NSF generally funds REUs only for US citizens and permanent residents, but many host institutions
+        offer separate funding or alternative arrangements that welcome international students. This page scrapes
+        hundreds of NSF-funded REU sites and classifies each one as eligible, not eligible, or unclear — so you
+        can skip the ones that would turn you away and focus on the ones that won't.
+      </p>
+      <ul class="info-list">
+        <br>
+        <li> While the NSF prohibits non-citizens from its REUs, some institutions provide separate funding or alternative arrangements for international students.</li>
+        <li> ireu scrapes through a huge list of NSF-funded REUs to find such programs.</li>
+        <li>Due to technical limitations, there is still a huge amount uncertain classifications. While we aim to slowly reduce this, please <a href="mailto:anaya@koirala.xyz">report any misclassifications</a>.</li>
         <li>Have your own REU lists (especially as an international student) ? <a href="mailto:anaya@koirala.xyz">Share them</a> to help expand coverage.</li>
         <li>Code and Documentation at <a href="https://github.com/Anaya-Koirala/ireu">GitHub</a>. Find me at <a href="https://koirala.xyz">my website</a></li>
       </ul>
-    </div><br>
+    </div>
     <button id="themeToggle" class="btn btn-sm btn-outline-primary">🌙</button>
   </div>
-  <a href="../data/nsf_results.csv" class="sub link-primary">Download the REU database (.csv)</a>
+  <a href="nsf_results.csv" class="sub link-primary">Download (.csv)</a>
+  <p class="sub mb-0">Data last scraped: {{ scraped_date }}</p>
   <p class="text-muted mb-3">{{ total }} total programs </p>
   <div class="mb-3">
     <input id="search" type="text" class="form-control" placeholder="Search title, institution, keywords, award #, location...">
@@ -64,10 +99,10 @@
     <table class="table table-sm table-hover mb-0">
       <thead>
         <tr>
-          <th style="width: 55%;">Program</th>
-          <th style="width: 10%; text-align:center;">Eligible</th>
+          <th style="width: 35%;">Program</th>
+          <th style="width: 15%; text-align: center;">Eligible</th>
           <th style="width: 15%;">Location</th>
-          <th style="width: 20%;">Research Area</th>
+          <th style="width: 35%;">Research Area</th>
         </tr>
       </thead>
       <tbody>
@@ -77,7 +112,7 @@
             <a href="{{ item.website | html.escape }}" target="_blank" rel="noopener">{{ item.title | html.escape }}</a>
             {{ if item.institution != "" }}<div class="sub">{{ item.institution | html.escape }}</div>{{ end }}
             {{ if item.award != "" }}<div class="sub">Award {{ item.award | html.escape }}</div>{{ end }}
-            {{ if item.eligible == "Error" }}<div class="mt-1"><span class="badge text-bg-warning" title="{{ item.errorMsg | html.escape }}">&#x274C; Site Not Working</span></div>{{ end }}
+            {{ if item.eligible == "Error" }}<div class="mt-1"><span class="badge text-bg-warning" title="{{ item.error | html.escape }}">&#x274C; Site Not Working</span></div>{{ end }}
           </td>
           <td class="eligible-col">
             <span class="elig {{ item.eligible }}">{{ item.eligible }}</span>
@@ -94,21 +129,6 @@
     </table>
   </div>
 </div>
-
-<script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@type":"WebSite",
- "name":"ireu",
- "url":"https://ireu.koirala.xyz",
- "description":"Search NSF REU programs that accept international students.",
- "potentialAction":{
-   "@type":"SearchAction",
-   "target":"https://ireu.koirala.xyz/?q={search_term_string}",
-   "query-input":"required name=search_term_string"
- }
-}
-</script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
